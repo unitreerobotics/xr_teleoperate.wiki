@@ -2,6 +2,7 @@
 
 **system version: macOS 15.3.1**
 
+# 中文版本
 ## 1. macOS 系统下直接安装运行
 在安装conda环境以及所有库之后，可以启动程序。由于Python3.8版本以后macOS系统[multiprocessing库创建子进程的方式](https://docs.python.org/3.8/library/multiprocessing.html#contexts-and-start-methods)由fork改为spawn
 > Changed in version 3.8: On macOS, the spawn start method is now the default. The fork start method should be considered unsafe as it can lead to crashes of the subprocess. See [bpo-33725](https://bugs.python.org/issue?@action=redirect&bpo=33725).
