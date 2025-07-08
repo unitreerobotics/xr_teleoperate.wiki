@@ -1,6 +1,7 @@
 Test on commit https://github.com/unitreerobotics/xr_teleoperate/commit/c43facb0439d6c9b96798b8f4b899e03bcf3fa9f
 
-# terminal 1
+# Install Repo and Config 
+- terminal 1
 
 ```bash
 (base) unitree_user@unitree:~$ conda create -n tv python=3.10 pinocchio=3.1.0 numpy=1.26.4 -c conda-forge
@@ -599,7 +600,8 @@ Successfully installed click-8.2.1 cyclonedds-0.10.2 rich-click-1.8.9 unitree_sd
 
 ```
 
-# terminal 2
+# Start simulation 
+- terminal 2
 
 ```bash
 (base) unitree_user@unitree:~$ conda activate unitree_sim_env
@@ -857,7 +859,8 @@ recent loop time: 91.33 ms
 =============================
 ```
 
-# terminal 1
+# Start Program
+- terminal 1
 
 ```bash
 (tv) unitree_user@unitree:~/xr_teleoperate/teleop$ python teleop_hand_and_arm.py --xr-mode=hand --arm=G1_29 --ee=dex3 --sim --record
