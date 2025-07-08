@@ -1,6 +1,6 @@
 Test on commit https://github.com/unitreerobotics/xr_teleoperate/commit/c43facb0439d6c9b96798b8f4b899e03bcf3fa9f
 
-# Install Repo and Config 
+# Install repo and config 
 - terminal 1
 
 ```bash
@@ -859,7 +859,7 @@ recent loop time: 91.33 ms
 =============================
 ```
 
-# Start Program
+# Start program
 - terminal 1
 
 ```bash
