@@ -66,6 +66,8 @@ unitree@ubuntu:~$ source ~/miniconda3/bin/activate
 (tv) unitree@ubuntu:~$ cd unitree_sdk2_python
 (tv) unitree@ubuntu:~/unitree_sdk2_python$ pip install -e .
 ```
+------ 
+**Here is the full installation output for your reference.**
 ## miniconda
 ```bash
 unitree@ubuntu:~$ mkdir -p ~/miniconda3
