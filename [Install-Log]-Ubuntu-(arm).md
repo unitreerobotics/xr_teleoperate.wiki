@@ -5,6 +5,67 @@
 **system**: ubuntu 22.04
 
 # Install
+## simplified version
+```bash
+# miniconda
+unitree@ubuntu:~$ mkdir -p ~/miniconda3
+unitree@ubuntu:~$ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh -O ~/miniconda3/miniconda.sh
+unitree@ubuntu:~$ bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
+unitree@ubuntu:~$ rm ~/miniconda3/miniconda.sh
+unitree@ubuntu:~$ source ~/miniconda3/bin/activate
+(base) unitree@ubuntu:~$ conda init --all
+
+# Create conda environment
+(base) unitree@ubuntu:~$ conda create -n tv -y python=3.10 pinocchio=3.1.0 numpy=1.26.4 -c conda-forge
+(base) unitree@ubuntu:~$ conda activate tv
+
+# Clone repo and submodule                                                                    
+(tv) unitree@ubuntu:~$ git clone https://github.com/unitreerobotics/xr_teleoperate.git
+(tv) unitree@ubuntu:~$ cd xr_teleoperate                                                                          
+(tv) unitree@ubuntu:~/xr_teleoperate$ git submodule update --init --depth 1  
+
+# Install televuer submodule
+(tv) unitree@ubuntu:~/xr_teleoperate$ cd teleop/televuer
+(tv) unitree@ubuntu:~/xr_teleoperate/teleop/televuer$ pip install -e .
+(tv) unitree@ubuntu:~/xr_teleoperate/teleop/televuer$ openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout key.pem -out cert.pem
+
+# Install dex-retargeting submodule
+(tv) unitree@ubuntu:~/xr_teleoperate/teleop/televuer$ cd ~
+(tv) unitree@ubuntu:~$ sudo apt install swig
+## upgrade cmake
+(tv) unitree@ubuntu:~$ wget https://github.com/Kitware/CMake/releases/download/v3.26.4/cmake-3.26.4.tar.gz
+(tv) unitree@ubuntu:~$ tar -xzvf cmake-3.26.4.tar.gz
+(tv) unitree@ubuntu:~$ cd cmake-3.26.4/
+(tv) unitree@ubuntu:~/cmake-3.26.4$ ./bootstrap
+(tv) unitree@ubuntu:~/cmake-3.26.4$ make -j$(nproc)
+(tv) unitree@ubuntu:~/cmake-3.26.4$ sudo make install
+(tv) unitree@ubuntu:~/cmake-3.26.4$ source ~/.bashrc
+## install nlopt
+(base) unitree@ubuntu:~$ conda activate tv
+(tv) unitree@ubuntu:~$ git clone https://github.com/stevengj/nlopt
+(tv) unitree@ubuntu:~$ cd nlopt/
+(tv) unitree@ubuntu:~/nlopt$ mkdir build & cd build
+(tv) unitree@ubuntu:~/nlopt/build$ cmake -DPYTHON_EXECUTABLE=/home/unitree/miniconda3/envs/tv/bin/python ..
+(tv) unitree@ubuntu:~/nlopt/build$ make -j$(nproc)
+(tv) unitree@ubuntu:~/nlopt/build$ sudo make install
+(tv) unitree@ubuntu:~/nlopt/build$ pip install "nlopt>=2.6.1,<2.8.0"
+## install dex-retargeting submodule
+(tv) unitree@ubuntu:~/nlopt/build$ cd ~/xr_teleoperate/teleop/robot_control/dex-retargeting
+(tv) unitree@ubuntu:~/xr_teleoperate/teleop/robot_control/dex-retargeting$ pip install -e .
+
+# Install additional dependencies
+(tv) unitree@ubuntu:~/xr_teleoperate/teleop/robot_control/dex-retargeting$ cd ../../../
+(tv) unitree@ubuntu:~/xr_teleoperate$ pip install -r requirements.txt
+
+# Install unitree_sdk2_python
+(tv) unitree@ubuntu:~/xr_teleoperate$ cd ~
+(tv) unitree@ubuntu:~$ git clone https://github.com/unitreerobotics/unitree_sdk2_python.git
+(tv) unitree@ubuntu:~$ echo 'export CYCLONEDDS_HOME=/home/unitree/cyclonedds_ws/install/cyclonedds' >> ~/.bashrc
+(tv) unitree@ubuntu:~$ source ~/.bashrc
+(base) unitree@ubuntu:~/unitree_sdk2_python$ conda activate tv
+(tv) unitree@ubuntu:~$ cd unitree_sdk2_python
+(tv) unitree@ubuntu:~/unitree_sdk2_python$ pip install -e .
+```
 ## miniconda
 ```bash
 unitree@ubuntu:~$ mkdir -p ~/miniconda3
@@ -1140,6 +1201,7 @@ CMake suite maintained and supported by Kitware (kitware.com/cmake).
 -- Configuring done (3.4s)
 -- Generating done (0.0s)
 -- Build files have been written to: /home/unitree/nlopt/build
+
 (base) unitree@ubuntu:~/nlopt/build$ make -j$(nproc)
 [  2%] Generating nlopt.hpp
 [  2%] Built target generate-cpp
@@ -1191,6 +1253,7 @@ CMake suite maintained and supported by Kitware (kitware.com/cmake).
 [ 95%] Building CXX object CMakeFiles/nlopt.dir/src/algs/ags/ags.cc.o
 [ 97%] Linking CXX shared library libnlopt.so
 [100%] Built target nlopt
+
 (base) unitree@ubuntu:~/nlopt/build$ sudo make install
 [  2%] Built target generate-cpp
 [100%] Built target nlopt
@@ -1211,7 +1274,7 @@ Install the project...
 -- Installing: /usr/local/lib/cmake/nlopt/NLoptConfig.cmake
 -- Installing: /usr/local/lib/cmake/nlopt/NLoptConfigVersion.cmake
 
-
+(base) unitree@ubuntu:~/nlopt/build$ conda activate tv
 (tv) unitree@ubuntu:~/nlopt/build$ pip install "nlopt>=2.6.1,<2.8.0"
 Collecting nlopt
   Using cached nlopt-2.6.2.tar.gz (2.0 MB)
@@ -1227,7 +1290,7 @@ Installing collected packages: nlopt
 Successfully installed nlopt-2.6.2
 
 
-(tv) unitree@ubuntu:~$ cd xr_teleoperate/teleop/robot_control/dex-retargeting/
+(tv) unitree@ubuntu:~/nlopt/build$ cd ~/xr_teleoperate/teleop/robot_control/dex-retargeting/
 (tv) unitree@ubuntu:~/xr_teleoperate/teleop/robot_control/dex-retargeting$ pip install -e .
 Obtaining file:///home/unitree/xr_teleoperate/teleop/robot_control/dex-retargeting
   Installing build dependencies ... done
@@ -1477,7 +1540,16 @@ Successfully installed asttokens-3.0.0 decorator-5.2.1 exceptiongroup-1.3.0 exec
 ```
 ## Install unitree_sdk2_python
 ```bash
-(tv) unitree@ubuntu:~/unitree_sdk2_python$ export CYCLONEDDS_HOME=/home/unitree/cyclonedds_ws/install/cyclonedds
+(tv) unitree@ubuntu:~/xr_teleoperate$ cd ~
+(tv) unitree@ubuntu:~$ git clone https://github.com/unitreerobotics/unitree_sdk2_python.git
+Cloning into 'unitree_sdk2_python'...
+remote: Enumerating objects: 551, done.
+remote: Counting objects: 100% (316/316), done.
+remote: Compressing objects: 100% (127/127), done.
+remote: Total 551 (delta 220), reused 189 (delta 189), pack-reused 235 (from 1)
+Receiving objects: 100% (551/551), 113.26 KiB | 350.00 KiB/s, done.
+Resolving deltas: 100% (269/269), done.
+(tv) unitree@ubuntu:~$ cd unitree_sdk2_python
 (tv) unitree@ubuntu:~/unitree_sdk2_python$ echo 'export CYCLONEDDS_HOME=/home/unitree/cyclonedds_ws/install/cyclonedds' >> ~/.bashrc
 (tv) unitree@ubuntu:~/unitree_sdk2_python$ source ~/.bashrc
 ros:foxy(1) noetic(2) ?
