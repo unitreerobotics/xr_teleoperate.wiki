@@ -1,6 +1,8 @@
-Test on commit https://github.com/unitreerobotics/xr_teleoperate/commit/c43facb0439d6c9b96798b8f4b899e03bcf3fa9f
+Test on this commit https://github.com/unitreerobotics/xr_teleoperate/commit/c43facb0439d6c9b96798b8f4b899e03bcf3fa9f
 
-# Install repo and config 
+Here is the full installation output for your reference. For the simplified version, please refer to the [README](https://github.com/unitreerobotics/xr_teleoperate/blob/main/README.md).
+
+# 1. Install repo and config 
 - terminal 1
 
 ```bash
@@ -600,7 +602,7 @@ Successfully installed click-8.2.1 cyclonedds-0.10.2 rich-click-1.8.9 unitree_sd
 
 ```
 
-# Start simulation 
+# 2. Start simulation 
 - terminal 2
 
 ```bash
@@ -859,7 +861,7 @@ recent loop time: 91.33 ms
 =============================
 ```
 
-# Start program
+# 3. Start program
 - terminal 1
 
 ```bash
