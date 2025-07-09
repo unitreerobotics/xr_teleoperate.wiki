@@ -1,6 +1,7 @@
 注意⚠️  此 issue 为笔记记录，未进行实机测试，仅供参考。
 
 **system version: macOS 15.3.1**
+
 **Device: Mac mini M4**
 
 # 中文版本
