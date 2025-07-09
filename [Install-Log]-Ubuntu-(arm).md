@@ -1,11 +1,11 @@
-# Introduction
+# 1. Introduction
 
 **device**: Unitree humanoid robot user development computing unit:  **NVIDIA Jetson Orin NX**
 
 **system**: ubuntu 22.04
 
-# Install
-## simplified version
+# 2. Install
+## 2.0 simplified version
 ```bash
 # miniconda
 unitree@ubuntu:~$ mkdir -p ~/miniconda3
@@ -68,7 +68,7 @@ unitree@ubuntu:~$ source ~/miniconda3/bin/activate
 ```
 ------ 
 **Here is the full installation output for your reference.**
-## miniconda
+## 2.1 miniconda
 ```bash
 unitree@ubuntu:~$ mkdir -p ~/miniconda3
 unitree@ubuntu:~$ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh -O ~/miniconda3/miniconda.sh
@@ -116,7 +116,7 @@ modified      /home/unitree/.tcshrc
 
 ==> For changes to take effect, close and re-open your current shell. <==
 ```
-## Create conda environment
+## 2.2 Create conda environment
 ```bash
 (base) unitree@ubuntu:~$ conda create -n tv python=3.10 pinocchio=3.1.0 numpy=1.26.4 -c conda-forge
 Channels:
@@ -320,7 +320,7 @@ Executing transaction: done
                                                                                                                   
 (base) unitree@ubuntu:~$ conda activate tv
 ```
-## Clone repo and submodule
+## 2.3 Clone repo and submodule
 ```bash
 (tv) unitree@ubuntu:~$ git clone https://github.com/unitreerobotics/xr_teleoperate.git                            
 Cloning into 'xr_teleoperate'...                                                                                  
@@ -339,7 +339,7 @@ Cloning into '/home/unitree/xr_teleoperate/teleop/televuer'...
 Submodule path 'teleop/robot_control/dex-retargeting': checked out 'd7753d38c9ff11f80bafea6cd168351fd3db9b0e'
 Submodule path 'teleop/televuer': checked out '34f4475fca12166d2c52f2469385a851f614fd4e'
 ```
-## Install televuer submodule
+## 2.4 Install televuer submodule
 ```bash
 (tv) unitree@ubuntu:~/xr_teleoperate$ cd teleop/televuer
 (tv) unitree@ubuntu:~/xr_teleoperate/teleop/televuer$ pip install -e .
@@ -473,7 +473,7 @@ Organizational Unit Name (eg, section) []:
 Common Name (e.g. server FQDN or YOUR name) []:
 Email Address []:
 ```
-## Install dex-retargeting submodule
+## 2.5 Install dex-retargeting submodule
 ```bash
 (tv) unitree@ubuntu:~/xr_teleoperate/teleop/televuer$ cd ../robot_control/dex-retargeting/
 (tv) unitree@ubuntu:~/xr_teleoperate/teleop/robot_control/dex-retargeting$ pip install -e .
@@ -1436,7 +1436,7 @@ Successfully built dex_retargeting
 Installing collected packages: mpmath, trimesh, tomli, sympy, six, pyyaml, pyparsing, packaging, networkx, MarkupSafe, lxml, kiwisolver, fsspec, fonttools, filelock, cycler, contourpy, anytree, python-dateutil, jinja2, cmeel, torch, matplotlib, cmeel-zlib, cmeel-tinyxml, cmeel-qhull, cmeel-octomap, cmeel-console-bridge, cmeel-boost, pytransform3d, eigenpy, cmeel-urdfdom, cmeel-assimp, hpp-fcl, pin, dex_retargeting
 Successfully installed MarkupSafe-3.0.2 anytree-2.13.0 cmeel-0.57.3 cmeel-assimp-5.4.3.1 cmeel-boost-1.83.0 cmeel-console-bridge-1.0.2.3 cmeel-octomap-1.10.0 cmeel-qhull-8.0.2.1 cmeel-tinyxml-2.6.2.3 cmeel-urdfdom-3.1.1.1 cmeel-zlib-1.3.1 contourpy-1.3.2 cycler-0.12.1 dex_retargeting-0.4.7 eigenpy-3.5.1 filelock-3.18.0 fonttools-4.58.5 fsspec-2025.5.1 hpp-fcl-2.4.4 jinja2-3.1.6 kiwisolver-1.4.8 lxml-6.0.0 matplotlib-3.10.3 mpmath-1.3.0 networkx-3.4.2 packaging-25.0 pin-2.7.0 pyparsing-3.2.3 python-dateutil-2.9.0.post0 pytransform3d-3.14.2 pyyaml-6.0.2 six-1.17.0 sympy-1.14.0 tomli-2.2.1 torch-2.3.0 trimesh-4.6.13
 ```
-## Install additional dependencies
+## 2.6 Install additional dependencies
 ```bash
 (tv) unitree@ubuntu:~/xr_teleoperate/teleop/robot_control/dex-retargeting$ cd ../../../
 (tv) unitree@ubuntu:~/xr_teleoperate$ pip install -r requirements.txt 
@@ -1540,7 +1540,7 @@ Installing collected packages: wcwidth, u-msgpack-python, pure-eval, ptyprocess,
       Successfully uninstalled matplotlib-3.10.3
 Successfully installed asttokens-3.0.0 decorator-5.2.1 exceptiongroup-1.3.0 executing-2.2.0 ipython-8.37.0 jedi-0.19.2 matplotlib-3.7.5 matplotlib-inline-0.1.7 meshcat-0.3.2 parso-0.8.4 pexpect-4.9.0 prompt_toolkit-3.0.51 ptyprocess-0.7.0 pure-eval-0.2.3 pyarrow-20.0.0 pyngrok-7.2.11 pyzmq-27.0.0 rerun-sdk-0.20.1 sshkeyboard-2.3.1 stack_data-0.6.3 tornado-6.5.1 traitlets-5.14.3 u-msgpack-python-2.8.0 wcwidth-0.2.13
 ```
-## Install unitree_sdk2_python
+## 2.7 Install unitree_sdk2_python
 ```bash
 (tv) unitree@ubuntu:~/xr_teleoperate$ cd ~
 (tv) unitree@ubuntu:~$ git clone https://github.com/unitreerobotics/unitree_sdk2_python.git
