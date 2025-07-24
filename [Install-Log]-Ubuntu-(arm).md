@@ -62,7 +62,7 @@ unitree@ubuntu:~$ source ~/miniconda3/bin/activate
 (tv) unitree@ubuntu:~$ git clone https://github.com/unitreerobotics/unitree_sdk2_python.git
 (tv) unitree@ubuntu:~$ echo 'export CYCLONEDDS_HOME=/home/unitree/cyclonedds_ws/install/cyclonedds' >> ~/.bashrc
 (tv) unitree@ubuntu:~$ source ~/.bashrc
-(base) unitree@ubuntu:~/unitree_sdk2_python$ conda activate tv
+(base) unitree@ubuntu:~$ conda activate tv
 (tv) unitree@ubuntu:~$ cd unitree_sdk2_python
 (tv) unitree@ubuntu:~/unitree_sdk2_python$ pip install -e .
 ```
