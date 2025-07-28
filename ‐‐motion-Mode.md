@@ -35,9 +35,10 @@ https://github.com/unitreerobotics/avp_teleoperate/blob/20633f692d3b6d985ab12cb0
 With the changes in the G1 remote control mode, some parts of the above documentation are now outdated. 
 As described in [the latest Unitree documentation](https://support.unitree.com/home/en/G1_developer/remote_control), the button combinations for switching from startup to main control have been updated to:
 `L2 + B` (damping mode) ==> `L2 + UP` (get ready mode) ==> `R1 + X` (main operation control mode).
+More information, please refer **[Remote control key description](https://support.unitree.com/home/en/G1_developer/remote_control)**.
 
 Here is an `robot_arm.py` example code you can refer to 
-(The key parts to look at are STEP1, STEP2, and STEP3) :
+(The key parts to look at are `STEP 1`, `STEP 2`, and `STEP 3`) :
 
 ```python
 import numpy as np
@@ -53,9 +54,12 @@ from unitree_sdk2py.utils.crc import CRC
 from unitree_sdk2py.idl.unitree_go.msg.dds_ import ( LowCmd_  as go_LowCmd, LowState_ as go_LowState)  # idl for h1
 from unitree_sdk2py.idl.default import unitree_go_msg_dds__LowCmd_
 
+import logging_mp
+logger_mp = logging_mp.get_logger(__name__)
+
+kTopicLowCommand_Debug  = "rt/lowcmd"
 # STEP 1
-# kTopicLowCommand = "rt/lowcmd"
-kTopicLowCommand = "rt/arm_sdk"
+kTopicLowCommand_Motion = "rt/arm_sdk"
 kTopicLowState = "rt/lowstate"
 
 G1_29_Num_Motors = 35
@@ -99,11 +103,12 @@ class DataBuffer:
             self.data = data
 
 class G1_29_ArmController:
-    def __init__(self):
-        print("Initialize G1_29_ArmController...")
+    def __init__(self, motion_mode = False, simulation_mode = False):
+        logger_mp.info("Initialize G1_29_ArmController...")
         self.q_target = np.zeros(14)
         self.tauff_target = np.zeros(14)
-
+        self.motion_mode = motion_mode
+        self.simulation_mode = simulation_mode
         self.kp_high = 300.0
         self.kd_high = 3.0
         self.kp_low = 80.0
@@ -120,8 +125,15 @@ class G1_29_ArmController:
         self._gradual_time = None
 
         # initialize lowcmd publisher and lowstate subscriber
-        ChannelFactoryInitialize(0)
-        self.lowcmd_publisher = ChannelPublisher(kTopicLowCommand, hg_LowCmd)
+        if self.simulation_mode:
+            ChannelFactoryInitialize(1)
+        else:
+            ChannelFactoryInitialize(0)
+        # STEP 1
+        if self.motion_mode:
+            self.lowcmd_publisher = ChannelPublisher(kTopicLowCommand_Motion, hg_LowCmd)
+        else:
+            self.lowcmd_publisher = ChannelPublisher(kTopicLowCommand_Debug, hg_LowCmd)
         self.lowcmd_publisher.Init()
         self.lowstate_subscriber = ChannelSubscriber(kTopicLowState, hg_LowState)
         self.lowstate_subscriber.Init()
@@ -133,8 +145,9 @@ class G1_29_ArmController:
         self.subscribe_thread.start()
 
         while not self.lowstate_buffer.GetData():
-            time.sleep(0.01)
-            print("[G1_29_ArmController] Waiting to subscribe dds...")
+            time.sleep(0.1)
+            logger_mp.warning("[G1_29_ArmController] Waiting to subscribe dds...")
+        logger_mp.info("[G1_29_ArmController] Subscribe dds ok.")
 
         # initialize hg's lowcmd msg
         self.crc = CRC()
@@ -143,9 +156,9 @@ class G1_29_ArmController:
         self.msg.mode_machine = self.get_mode_machine()
 
         self.all_motor_q = self.get_current_motor_q()
-        print(f"Current all body motor state q:\n{self.all_motor_q} \n")
-        print(f"Current two arms motor state q:\n{self.get_current_dual_arm_q()}\n")
-        print("Lock all joints except two arms...\n")
+        logger_mp.info(f"Current all body motor state q:\n{self.all_motor_q} \n")
+        logger_mp.info(f"Current two arms motor state q:\n{self.get_current_dual_arm_q()}\n")
+        logger_mp.info("Lock all joints except two arms...\n")
 
         arm_indices = set(member.value for member in G1_29_JointArmIndex)
         for id in G1_29_JointIndex:
@@ -165,7 +178,7 @@ class G1_29_ArmController:
                     self.msg.motor_cmd[id].kp = self.kp_high
                     self.msg.motor_cmd[id].kd = self.kd_high
             self.msg.motor_cmd[id].q  = self.all_motor_q[id]
-        print("Lock OK!\n")
+        logger_mp.info("Lock OK!\n")
 
         # initialize publish thread
         self.publish_thread = threading.Thread(target=self._ctrl_motor_state)
@@ -173,7 +186,7 @@ class G1_29_ArmController:
         self.publish_thread.daemon = True
         self.publish_thread.start()
 
-        print("Initialize G1_29_ArmController OK!\n")
+        logger_mp.info("Initialize G1_29_ArmController OK!\n")
 
     def _subscribe_motor_state(self):
         while True:
@@ -195,7 +208,8 @@ class G1_29_ArmController:
 
     def _ctrl_motor_state(self):
         # STEP 2
-        self.msg.motor_cmd[G1_29_JointIndex.kNotUsedJoint0].q = 1.0;
+        if self.motion_mode:
+            self.msg.motor_cmd[G1_29_JointIndex.kNotUsedJoint0].q = 1.0;
 
         while True:
             start_time = time.time()
@@ -204,12 +218,15 @@ class G1_29_ArmController:
                 arm_q_target     = self.q_target
                 arm_tauff_target = self.tauff_target
 
-            cliped_arm_q_target = self.clip_arm_q_target(arm_q_target, velocity_limit = self.arm_velocity_limit)
+            if self.simulation_mode:
+                cliped_arm_q_target = arm_q_target
+            else:
+                cliped_arm_q_target = self.clip_arm_q_target(arm_q_target, velocity_limit = self.arm_velocity_limit)
 
             for idx, id in enumerate(G1_29_JointArmIndex):
                 self.msg.motor_cmd[id].q = cliped_arm_q_target[idx]
                 self.msg.motor_cmd[id].dq = 0
-                self.msg.motor_cmd[id].tau = arm_tauff_target[idx]      
+                self.msg.motor_cmd[id].tau = arm_tauff_target[idx]   
 
             self.msg.crc = self.crc.Crc(self.msg)
             self.lowcmd_publisher.Write(self.msg)
@@ -222,8 +239,8 @@ class G1_29_ArmController:
             all_t_elapsed = current_time - start_time
             sleep_time = max(0, (self.control_dt - all_t_elapsed))
             time.sleep(sleep_time)
-            # print(f"arm_velocity_limit:{self.arm_velocity_limit}")
-            # print(f"sleep_time:{sleep_time}")
+            # logger_mp.debug(f"arm_velocity_limit:{self.arm_velocity_limit}")
+            # logger_mp.debug(f"sleep_time:{sleep_time}")
 
     def ctrl_dual_arm(self, q_target, tauff_target):
         '''Set control target values q & tau of the left and right arm motors.'''
@@ -249,20 +266,24 @@ class G1_29_ArmController:
     
     def ctrl_dual_arm_go_home(self):
         '''Move both the left and right arms of the robot to their home position by setting the target joint angles (q) and torques (tau) to zero.'''
-        print("[G1_29_ArmController] ctrl_dual_arm_go_home start...")
+        logger_mp.info("[G1_29_ArmController] ctrl_dual_arm_go_home start...")
+        max_attempts = 100
+        current_attempts = 0
         with self.ctrl_lock:
             self.q_target = np.zeros(14)
             # self.tauff_target = np.zeros(14)
         tolerance = 0.05  # Tolerance threshold for joint angles to determine "close to zero", can be adjusted based on your motor's precision requirements
-        while True:
+        while current_attempts < max_attempts:
             current_q = self.get_current_dual_arm_q()
             if np.all(np.abs(current_q) < tolerance):
                 # STEP 3
-                for weight in np.arange(1, 0, -0.01):
-                    self.msg.motor_cmd[G1_29_JointIndex.kNotUsedJoint0].q = weight;
-                    time.sleep(0.02)
-                print("[G1_29_ArmController] both arms have reached the home position.")
+                if self.motion_mode:
+                    for weight in np.linspace(1, 0, num=101):
+                        self.msg.motor_cmd[G1_29_JointIndex.kNotUsedJoint0].q = weight;
+                        time.sleep(0.02)
+                logger_mp.info("[G1_29_ArmController] both arms have reached the home position.")
                 break
+            current_attempts += 1
             time.sleep(0.05)
 
     def speed_gradual_max(self, t = 5.0):
