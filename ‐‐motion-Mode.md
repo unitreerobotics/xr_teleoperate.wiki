@@ -1,22 +1,40 @@
 **Note! This mode has not undergone large-scale testing, so users must ensure their own safety while using it. Blind operation or careless coding can also easily damage the robot!**
 
-Before running the teleoperation program, you can first run and review the example program at [this link](https://support.unitree.com/home/en/G1_developer/arm_control_routine).
+Before running the teleoperation program, you can first run and review the example program at [rpc_routine](https://support.unitree.com/home/en/G1_developer/rpc_routine) and [arm_control_routine](https://support.unitree.com/home/en/G1_developer/arm_control_routine).
 
-In other words, to perform dual-arm teleoperation in motion control mode (where the motion control program controls the lower body joints instead of directly locking them), you can achieve this through the DDS interface in [Advanced Motion => arm control routine](https://support.unitree.com/home/en/G1_developer/arm_control_routine).
+In other words, to perform dual-arm teleoperation in motion control mode (where the motion control program controls the lower body joints instead of directly locking them), you can achieve this through the DDS interface in [arm_control_routine](https://support.unitree.com/home/en/G1_developer/arm_control_routine).
 
 The more specific approach is as follows:
-1. Modify the line of code in 'avp_teleoperate/teleop/robot_control/robot_arm.py' from
-https://github.com/unitreerobotics/avp_teleoperate/blob/20633f692d3b6d985ab12cb038cb05e817eabfe3/teleop/robot_control/robot_arm.py#L11 to
-   ```python
-   kTopicLowCommand = "rt/armsdk"
-   ``` 
-2. Additionally, at the start of the program and when exiting, you need to handle the **weight value** in order to mix the commands effectively. At the start of the teleoperation, gradually increase the weight value from 0 to 1.0; while exiting the teleoperation, gradually decrease the weight value from 1.0 to 0.
+
+1. After robot powering on, **DO NOT Enter debug mode**, but instead enter **motion control mode**. Taking the Unitree G1 robot as an example, after powering on:
+> press `L1 + A` to enter **Damping mode**, then press `L1 + UP` to enter **Locked Standing**. Finally, press `R1 + X` to enter the 1 Dof waist main motion control program.
+
+With the upgrade of the G1 motion program, some parts of the above documentation are now outdated. 
+As described in [the latest Unitree documentation](https://support.unitree.com/home/en/G1_developer/remote_control), the button combinations for switching from startup to main control have been updated to:
+> press `L2 + B` to enter **Damping mode**, then press `L2 + UP` to enter **Locked Standing**. Finally, press `R1 + X` to enter the 1 Dof waist regular mode control program.
+
+More information, please refer **[Remote control key description](https://support.unitree.com/home/en/G1_developer/remote_control)**.
+
+After the robot enters the motion control mode, its hands are positioned on both sides of the thighs. At this point, it can be controlled to walk normally using R3 remote controller.
+
+
+2. At this point, start the xr-teleoperation program with `--motion` parameter. Both hands should be able to lift normally as before, and after pressing **r**, teleoperation should work properly.
+
+------ 
+
+Here is an `robot_arm.py` example code you can refer to 
+(The key parts to look at are `STEP 1`, `STEP 2`, and `STEP 3`) :
+
+1. Modify dds topic name in 'xr_teleoperate/teleop/robot_control/robot_arm.py' ==> `STEP 1`
+   
+2. Additionally, at the start of the program and when exiting, you need to handle the **weight value** in order to mix the commands effectively. At the start of the teleoperation, gradually increase the weight value from 0 to 1.0; while exiting the teleoperation, gradually decrease the weight value from 1.0 to 0. ==> `STEP 2` and `STEP 3`
 
       The purpose can be referenced from this [webpage](https://support.unitree.com/home/en/G1_developer/arm_control_routine):
       > JointIndex::kNotUsedJoint of motor_cmd is the unused joint motor serial number. In the SDK, the value of this joint angular position is used as the transition weight of other motor rotations (weight in the above code). When weight changes from 0 to 1, the motor will gradually transition from the current position to the desired position. The faster the weight changes, the faster the motor's transition speed will be. Please refer to ["Sport Motion Service Interface"](https://support.unitree.com/home/en/G1_developer/sport_services_interface).
 
       > You can roughly understand it as:  
       `The actual command executed by the dual arms = motion control command * (1 - weight) + rt/arm_sdk user command * weight`
+
       > The motion control commands are:  
       > 1. Naturally hanging down when stationary.  
       > 2. A natural swinging position similar to human arms when walking.
@@ -25,20 +43,10 @@ https://github.com/unitreerobotics/avp_teleoperate/blob/20633f692d3b6d985ab12cb0
     ```python
     self.msg.motor_cmd[G1_29_JointIndex.kNotUsedJoint0].q = 1.0;
     ```
-      > Note that the above code only shows how to set the weight value. If there is a gap between the positions of the motion control commands and the user commands (published through rt/armsdk), suddenly changing the weight value may cause the robotic arm to move at high speed. Therefore, it is recommended to gradually adjust the weight value.
 
-3. After robot powering on, do not enter debug mode, but instead enter **motion control mode**. Taking the Unitree G1 robot as an example, after powering on, press **L1 + A** to enter **damping mode**, then press **L1 + UP** to enter **preparation mode (Get Ready)**. Finally, press **R1 + X** to enter the main motion control program.
-4. At this point, start the AVP teleoperation program (after modification). Both hands should be able to lift normally as before, and after pressing **r**, teleoperation should work properly.
+      > The reason for directly setting the weight value to 1.0 at startup, rather than gradually increasing it from 0 to 1.0, is that under the constraints of the control program's clip_arm_q_target function, the target position and the current position will not have a significant difference. (`step 2`)
 
------- 
-
-With the changes in the G1 remote control mode, some parts of the above documentation are now outdated. 
-As described in [the latest Unitree documentation](https://support.unitree.com/home/en/G1_developer/remote_control), the button combinations for switching from startup to main control have been updated to:
-`L2 + B` (damping mode) ==> `L2 + UP` (get ready mode) ==> `R1 + X` (main operation control mode).
-More information, please refer **[Remote control key description](https://support.unitree.com/home/en/G1_developer/remote_control)**.
-
-Here is an `robot_arm.py` example code you can refer to 
-(The key parts to look at are `STEP 1`, `STEP 2`, and `STEP 3`) :
+      > Note that the above code only shows how to set the weight value. If there is a gap between the positions of the motion control commands and the user commands (published through rt/armsdk), suddenly changing the weight value may cause the robotic arm to move at high speed. Therefore, it is recommended to gradually adjust the weight value. (`STEP 3`)
 
 ```python
 import numpy as np
