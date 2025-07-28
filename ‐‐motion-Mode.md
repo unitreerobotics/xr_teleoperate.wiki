@@ -36,7 +36,7 @@ With the changes in the G1 remote control mode, some parts of the above document
 As described in [the latest Unitree documentation](https://support.unitree.com/home/en/G1_developer/remote_control), the button combinations for switching from startup to main control have been updated to:
 `L2 + B` (damping mode) ==> `L2 + UP` (get ready mode) ==> `R1 + X` (main operation control mode).
 
-Here is an `robot_arm.py' example code you can refer to 
+Here is an `robot_arm.py` example code you can refer to 
 (The key parts to look at are STEP1, STEP2, and STEP3) :
 
 ```python
