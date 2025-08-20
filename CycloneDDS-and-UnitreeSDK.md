@@ -1,6 +1,4 @@
-###### 本教程由 宇树科技 [Silencht](https://github.com/silencht) 撰写，基于个人实践的理解与总结，难免有误，欢迎批评指正与交流。  📧 silencht@qq.com
-
-
+> ###### 本教程由 宇树科技 [Silencht](https://github.com/silencht) 撰写，基于个人实践的理解与总结，难免有误，欢迎批评指正与交流。  📧 silencht@qq.com
 <div align="center">
   <h1 align="center">Cyclone DDS and Unitree SDK</h1>
 </div>
