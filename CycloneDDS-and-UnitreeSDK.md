@@ -1,4 +1,3 @@
-> ###### 本教程由 宇树科技 [Silencht](https://github.com/silencht) 撰写，基于个人实践的理解与总结，难免有误，欢迎批评指正与交流。  📧 silencht@qq.com
 <div align="center">
   <h1 align="center">Cyclone DDS and Unitree SDK</h1>
 </div>
@@ -1217,4 +1216,6 @@ Python 和 C++ 的 API 绑定库要使用上述安装的核心 C 库，故安装
 
 总结来说，`cyclonedds ls` 就像 **DDS 调试放大镜**，帮助我们一步步缩小排查范围：先看有没有参与者，再看话题是否对齐，最后再比对类型和 QoS，从而快速锁定问题。
 
+------
+> 本教程由 宇树科技 [Silencht](https://github.com/silencht) 撰写，基于个人实践的理解与总结，难免有误，欢迎批评指正与交流。  📧 silencht@qq.com
 ‍
