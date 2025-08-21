@@ -6,6 +6,6 @@
   - [Ubuntu (arm)](%5BInstall%20Log%5D%20Ubuntu%20(arm))
   - [macOS (arm)](%5BInstall%20Log%5D%20macOS%20(arm))
 - 📖 Tutorial
-  - [CycloneDDS and UnitreeSDK English](CycloneDDS-and-UnitreeSDK-(en))
-  - [CycloneDDS and UnitreeSDK Chinese](CycloneDDS-and-UnitreeSDK-(zh‐cn))
+  - [CycloneDDS and UnitreeSDK (English)](CycloneDDS-and-UnitreeSDK-(en))
+  - [CycloneDDS and UnitreeSDK (Chinese)](CycloneDDS-and-UnitreeSDK-(zh‐cn))
   - [--motion Mode](%E2%80%90%E2%80%90motion-Mode)
