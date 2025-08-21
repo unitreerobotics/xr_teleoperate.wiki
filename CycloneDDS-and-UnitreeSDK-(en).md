@@ -81,7 +81,7 @@ We’ve established that DDS is a standard and Eclipse Cyclone DDS is one implem
 
 - [unitree_dds_wrapper](https://github.com/Agnel-Wang/unitree_dds_wrapper)
 
-  A personal **Python** robot comms/control library for Unitree. Functionally similar to unitree_sdk2_python, but its IDL definitions lag behind.
+  A personal **Python** robot comms/control library for Unitree. Functionally similar to unitree_sdk2_python.
 
 - Even if you don’t use unitree_sdk2_python and only use the C++ unitree_sdk2, you’ll still need the Python binding (installed as in §3.3) to run handy CLI tools such as `cyclonedds ps` or `cyclonedds subscribe topic_name`.
 
