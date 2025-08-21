@@ -66,7 +66,7 @@
   宇树科技官方 Python 版本机器人通信控制库。该库的代码中使用 `from cyclonedds.xxx import xxx` 语句引用了 `cyclonedds` 库。因此克隆到本地后，如果想正常使用，还需要安装该依赖库。安装方式有两种：一种是使用  `pip install cyclonedds==0.10.2` 命令从 PyPI 直接安装宇树默认指定版本库；另一种是使用 3.3 Python Binding 一节开头提到的源码编译安装。
 - [unitree_dds_wrapper](https://github.com/Agnel-Wang/unitree_dds_wrapper)
 
-  宇树科技私人 Python 版本机器人通信控制库。与 unitree_sdk2_python 的作用等同，但是 IDL 类型定义更新较之落后。
+  宇树科技私人 Python 版本机器人通信控制库。与 unitree_sdk2_python 的作用等同。
 - 即便不使用 unitree_sdk2_python，只使用 C++ 版本的 unitree_sdk2 的情况下，如果想要在终端中使用 `cyclonedds ps`, `cyclonedds subscribe topic_name` ​等命令，也需要按照 3.3 Python Binding 一节的方法来安装 Python 版本的 API 绑定库。
 
 ## 3. 安装
