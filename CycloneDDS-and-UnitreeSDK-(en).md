@@ -2,7 +2,7 @@
   <h1 align="center">Cyclone DDS and Unitree SDK</h1>
 </div>
 
-> Translate from Chinese Version
+> Translate from [Chinese Version](https://github.com/unitreerobotics/xr_teleoperate/wiki/CycloneDDS-and-UnitreeSDK-(zh%E2%80%90cn))
 
 
 ## 0. **Robots Need Great Communication**
