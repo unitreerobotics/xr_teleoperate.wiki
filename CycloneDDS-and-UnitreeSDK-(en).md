@@ -319,11 +319,23 @@ After discovery, Cyclone DDS **prefers unicast for user data when possible** (yo
 
 Discovery answers “I know you exist,” while unicast answers “I can deliver data to you.” Without both, DDS won’t truly work.
 
-> **What’s the same IP subnet?**
+> - Layer 2 Broadcast Domain  
+>   - A set of devices that can receive the same Layer 2 broadcast frame (such as an ARP request), usually determined by a switch VLAN. Broadcasts are not blocked by Layer 2 switches but are isolated by Layer 3 devices (routers). The meaning of being in the same Layer 2 broadcast domain is that devices can directly receive Layer 2 broadcast or multicast frames at the data link layer without passing through Layer 3 forwarding.
+
 >
-> - Matching IP prefixes and subnet masks.
-> - Example: `192.168.123.161/24` and `192.168.123.164/24` → same subnet (`192.168.123.0/24`).
-> - `192.168.123.161/24` vs `192.168.1.10/24` → different subnets (needs a router); DDS fails.
+> - Layer 3 Subnet  
+>   - A logical network defined by an IP address and subnet mask. Two hosts are considered in the same Layer 3 subnet if their network addresses (the result of IP address AND subnet mask) are the same.  
+>
+> - Example Comparison  
+>   - 192.168.123.161/24 and 192.168.123.164/24 on the same VLAN  
+>     They belong to the same Layer 2 broadcast domain, so Cyclone DDS multicast discovery messages can reach each other; at the same time their network addresses are the same (192.168.123.0/24), meaning they are in the same subnet. Unicast messages can be delivered directly without router forwarding. This is the ideal case where both discovery and communication work normally.  
+>
+>   - 192.168.123.161/24 and 192.168.1.10/24 on the same VLAN  
+>     They are in the same Layer 2 broadcast domain, so Cyclone DDS multicast discovery messages can still reach each other and nodes can discover each other; but their IP addresses belong to different subnets, so unicast messages cannot be routed directly and must rely on a Layer 3 gateway, which DDS does not support by default. This results in being able to discover each other, but unicast communication fails.  
+>
+>   - 192.168.123.161/24 on VLAN10 and 192.168.123.164/24 on VLAN20  
+>     Because of VLAN isolation, they are not in the same Layer 2 broadcast domain, so Cyclone DDS multicast discovery messages cannot reach each other and nodes cannot discover each other; even if the IP addresses are configured in the same subnet, unicast communication cannot be established. This is a case where neither discovery nor communication works.  
+
 
 ### 4.2 Unitree Robot Development
 
