@@ -6,7 +6,7 @@
   - [Ubuntu (arm)](%5BInstall%20Log%5D%20Ubuntu%20(arm))
   - [macOS (arm)](%5BInstall%20Log%5D%20macOS%20(arm))
 - 📖 Tutorial
-  - [VR Device](VR_Device)
+  - [XR Device](XR_Device)
   - [CycloneDDS & UnitreeSDK (English)](CycloneDDS-and-UnitreeSDK-(en))
   - [CycloneDDS & UnitreeSDK (Chinese)](CycloneDDS-and-UnitreeSDK-(zh‐cn))
   - [--motion Mode](%E2%80%90%E2%80%90motion-Mode)
