@@ -45,7 +45,7 @@ unitree@ubuntu:~$ source ~/miniconda3/bin/activate
 (tv) unitree@ubuntu:~$ git clone https://github.com/stevengj/nlopt
 (tv) unitree@ubuntu:~$ cd nlopt/
 (tv) unitree@ubuntu:~/nlopt$ mkdir build && cd build
-(tv) unitree@ubuntu:~/nlopt/build$ cmake -DPYTHON_EXECUTABLE=/home/unitree/miniconda3/envs/tv/bin/python ..
+(tv) unitree@ubuntu:~/nlopt/build$ cmake -DBUILD_SHARED_LIBS=OFF ..
 (tv) unitree@ubuntu:~/nlopt/build$ make -j$(nproc)
 (tv) unitree@ubuntu:~/nlopt/build$ sudo make install
 (tv) unitree@ubuntu:~/nlopt/build$ pip install "nlopt>=2.6.1,<2.8.0"
