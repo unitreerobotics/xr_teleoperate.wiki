@@ -1,5 +1,10 @@
 ## Verified Device Information
 
+### Not Recommended Devices
+- Mi Router 4A
+- MERCURY D121
+- Any device below WiFi 6 standard (excluding WiFi 6)
+
 ### H3C Magic NX30 Pro
 
 <div align="center">
