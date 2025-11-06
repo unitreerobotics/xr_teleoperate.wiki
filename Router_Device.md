@@ -1,5 +1,13 @@
 ## 1. Verified Device Information
 
+The following are based on the settings of this topology diagram.
+
+<div align="center">
+<a href="https://oss-global-cdn.unitree.com/static/0ab3a06368464245b30f7f25161f44b8_2965x1395.png" target="_blank">
+  <img src="https://oss-global-cdn.unitree.com/static/0ab3a06368464245b30f7f25161f44b8_2965x1395.png" alt="" width="60%">
+</a>
+</div>
+
 ### 1.1 Not Recommended Devices
 - Mi Router 4A
 - MERCURY D121
