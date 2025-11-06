@@ -7,6 +7,7 @@
   - [macOS (arm)](%5BInstall%20Log%5D%20macOS%20(arm))
 - 📖 Tutorial
   - [XR Device](XR_Device)
+  - [Router Device](Router_Device)
   - [CycloneDDS & UnitreeSDK (English)](CycloneDDS-and-UnitreeSDK-(en))
   - [CycloneDDS & UnitreeSDK (Chinese)](CycloneDDS-and-UnitreeSDK-(zh‐cn))
   - [--motion Mode](%E2%80%90%E2%80%90motion-Mode)
