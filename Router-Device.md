@@ -1,0 +1,68 @@
+## Verified Device Information
+### ZTE BE5100 Pro+
+<div align="center">
+<a href="https://github.com/user-attachments/assets/b4fd6ee0-146c-4720-bc31-c74b57a7675d" target="_blank">
+  <img src="https://github.com/user-attachments/assets/b4fd6ee0-146c-4720-bc31-c74b57a7675d" alt="Unitree LOGO" width="80%">
+</a>
+<a href="https://github.com/user-attachments/assets/afc216fb-2828-4df7-8ace-9ab77162b916" target="_blank">
+  <img src="https://github.com/user-attachments/assets/afc216fb-2828-4df7-8ace-9ab77162b916" alt="Unitree LOGO" width="80%">
+</a>
+<a href="https://github.com/user-attachments/assets/04eb6533-7d16-4137-a497-02d7b88c7ade" target="_blank">
+  <img src="https://github.com/user-attachments/assets/04eb6533-7d16-4137-a497-02d7b88c7ade" alt="Unitree LOGO" width="80%">
+</a>
+<a href="https://github.com/user-attachments/assets/72787d85-ed86-43af-8dd0-168b265e3a3e" target="_blank">
+  <img src="https://github.com/user-attachments/assets/72787d85-ed86-43af-8dd0-168b265e3a3e" alt="Unitree LOGO" width="80%">
+</a>
+</div>
+
+And, please replace the content of `unitree_sdk2_python/unitree_sdk2py/core/channel_config.py` with
+
+```python
+ChannelConfigHasInterface = '''<?xml version="1.0" encoding="UTF-8" ?>
+    <CycloneDDS>
+        <Domain Id="any">
+            <General>
+                <Interfaces>
+                    <NetworkInterface name="$__IF_NAME__$" priority="default" multicast="default"/>
+                </Interfaces>
+            </General>
+            <Tracing>
+                <Verbosity>config</Verbosity>
+            <OutputFile>/tmp/cdds.LOG</OutputFile>
+        </Tracing>
+        </Domain>
+    </CycloneDDS>'''
+
+"""
+ChannelConfigAutoDetermine = '''<?xml version="1.0" encoding="UTF-8" ?>
+    <CycloneDDS>
+        <Domain Id="any">
+            <General>
+                <Interfaces>
+                    <NetworkInterface autodetermine=\"true\" priority=\"default\" multicast=\"default\" />
+                </Interfaces>
+            </General>
+        </Domain>
+    </CycloneDDS>'''
+"""
+
+
+ChannelConfigAutoDetermine = '''<?xml version="1.0"?>
+<CycloneDDS>
+  <Domain Id="any">
+    <General>
+      <Interfaces>
+        <NetworkInterface autodetermine="true"/>
+      </Interfaces>
+      <AllowMulticast>spdp</AllowMulticast>
+      <DontRoute>true</DontRoute>
+    </General>
+    <Discovery>
+      <Peers>
+        <Peer Address="192.168.123.161"/>
+        <Peer Address="192.168.123.164"/>
+      </Peers>
+    </Discovery>
+  </Domain>
+</CycloneDDS>'''
+```
