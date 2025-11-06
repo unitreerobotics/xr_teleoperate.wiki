@@ -1,11 +1,11 @@
-## Verified Device Information
+## 1. Verified Device Information
 
-### Not Recommended Devices
+### 1.1 Not Recommended Devices
 - Mi Router 4A
 - MERCURY D121
 - Any device below WiFi 6 standard (excluding WiFi 6)
 
-### H3C Magic NX30 Pro
+### 1.2 H3C Magic NX30 Pro
 
 <div align="center">
 <a href="https://github.com/user-attachments/assets/e25cac87-dcd3-486b-aac5-d4372144311a" target="_blank">
@@ -19,7 +19,7 @@
 </a>
 </div>
 
-### Nighthawk RAX54v2
+### 1.3 Nighthawk RAX54v2
 
 <div align="center">
 <a href="https://github.com/user-attachments/assets/36d6d8a8-a098-4130-b9c3-df2e66c0d08f" target="_blank">
@@ -30,7 +30,7 @@
 </a>
 </div>
 
-### ZTE BE5100 Pro+
+### 1.4 ZTE BE5100 Pro+
 
 <div align="center">
 <a href="https://github.com/user-attachments/assets/b4fd6ee0-146c-4720-bc31-c74b57a7675d" target="_blank">
