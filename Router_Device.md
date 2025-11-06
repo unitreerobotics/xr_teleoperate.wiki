@@ -1,5 +1,18 @@
 ## Verified Device Information
+
+### Nighthawk RAX54v2
+
+<div align="center">
+<a href="https://github.com/user-attachments/assets/36d6d8a8-a098-4130-b9c3-df2e66c0d08f" target="_blank">
+  <img src="https://github.com/user-attachments/assets/36d6d8a8-a098-4130-b9c3-df2e66c0d08f" alt="Unitree LOGO" width="80%">
+</a>
+<a href="https://github.com/user-attachments/assets/1eb345f9-3f86-4a6a-9425-50ed71405cf4" target="_blank">
+  <img src="https://github.com/user-attachments/assets/1eb345f9-3f86-4a6a-9425-50ed71405cf4" alt="Unitree LOGO" width="80%">
+</a>
+</div>
+
 ### ZTE BE5100 Pro+
+
 <div align="center">
 <a href="https://github.com/user-attachments/assets/b4fd6ee0-146c-4720-bc31-c74b57a7675d" target="_blank">
   <img src="https://github.com/user-attachments/assets/b4fd6ee0-146c-4720-bc31-c74b57a7675d" alt="Unitree LOGO" width="80%">
