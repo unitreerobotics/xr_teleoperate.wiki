@@ -9,5 +9,5 @@
   - [XR Device](XR_Device)
   - [Router Device](Router_Device)
   - [CycloneDDS & UnitreeSDK (English)](CycloneDDS-and-UnitreeSDK-(en))
-  - [CycloneDDS & UnitreeSDK (Chinese)](CycloneDDS-and-UnitreeSDK-(zh‐cn))
+  - [CycloneDDS & UnitreeSDK (中文)](CycloneDDS-and-UnitreeSDK-(zh‐cn))
   - [--motion Mode](%E2%80%90%E2%80%90motion-Mode)
