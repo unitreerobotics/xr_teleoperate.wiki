@@ -1,5 +1,19 @@
 ## Verified Device Information
 
+### H3C Magic NX30 Pro
+
+<div align="center">
+<a href="https://github.com/user-attachments/assets/e25cac87-dcd3-486b-aac5-d4372144311a" target="_blank">
+  <img src="https://github.com/user-attachments/assets/e25cac87-dcd3-486b-aac5-d4372144311a" alt="Unitree LOGO" width="80%">
+</a>
+<a href="https://github.com/user-attachments/assets/36e032ed-8704-406f-a411-73e3bd71154a" target="_blank">
+  <img src="https://github.com/user-attachments/assets/36e032ed-8704-406f-a411-73e3bd71154a" alt="Unitree LOGO" width="80%">
+</a>
+<a href="https://github.com/user-attachments/assets/64a8272d-cc6d-4976-8d13-37809b077911" target="_blank">
+  <img src="https://github.com/user-attachments/assets/64a8272d-cc6d-4976-8d13-37809b077911" alt="Unitree LOGO" width="80%">
+</a>
+</div>
+
 ### Nighthawk RAX54v2
 
 <div align="center">
