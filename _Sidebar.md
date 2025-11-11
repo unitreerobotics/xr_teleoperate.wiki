@@ -11,4 +11,4 @@
   - [CycloneDDS & UnitreeSDK (English)](CycloneDDS-and-UnitreeSDK-(en))
   - [CycloneDDS & UnitreeSDK (中文)](CycloneDDS-and-UnitreeSDK-(zh‐cn))
   - [--record Mode](Record)
-  - [--motion Mode](%E2%80%90%E2%80%90motion-Mode)
+  - [--motion Mode](Motion)
