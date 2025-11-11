@@ -10,4 +10,5 @@
   - [Router Device](Router_Device)
   - [CycloneDDS & UnitreeSDK (English)](CycloneDDS-and-UnitreeSDK-(en))
   - [CycloneDDS & UnitreeSDK (中文)](CycloneDDS-and-UnitreeSDK-(zh‐cn))
+  - [--record mode](Record)
   - [--motion Mode](%E2%80%90%E2%80%90motion-Mode)
