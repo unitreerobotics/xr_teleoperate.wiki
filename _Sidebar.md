@@ -7,7 +7,7 @@
   - [macOS (arm)](%5BInstall%20Log%5D%20macOS%20(arm))
 - 📖 Tutorial
   - [XR Device XR设备](XR_Device)
-  - [Router Device 路由器](Router_Device)
+  - [Router Device 路由器设备](Router_Device)
   - [Network 网络配置](Network)
   - [CycloneDDS & UnitreeSDK (English)](CycloneDDS-and-UnitreeSDK-(en))
   - [CycloneDDS & UnitreeSDK (中文)](CycloneDDS-and-UnitreeSDK-(zh‐cn))
