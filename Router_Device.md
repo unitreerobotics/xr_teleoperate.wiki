@@ -120,3 +120,5 @@ ChannelConfigAutoDetermine = '''<?xml version="1.0"?>
   <img src="https://github.com/user-attachments/assets/77109347-e067-48eb-a678-34afeec44dce" alt="Unitree LOGO" width="80%">
 </a>
 </div>
+
+## 2. Router Network Setup Guide
