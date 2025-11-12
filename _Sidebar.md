@@ -8,6 +8,7 @@
 - 📖 Tutorial
   - [XR Device](XR_Device)
   - [Router Device](Router_Device)
+  - [Network](Network)
   - [CycloneDDS & UnitreeSDK (English)](CycloneDDS-and-UnitreeSDK-(en))
   - [CycloneDDS & UnitreeSDK (中文)](CycloneDDS-and-UnitreeSDK-(zh‐cn))
   - [--record Mode](Record)
