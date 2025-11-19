@@ -1,6 +1,7 @@
 ## 1. Verified Device Information
 
 The following are based on the settings of this topology diagram.
+本节的路由器设置基于该网络拓扑。
 
 <div align="center">
 <a href="https://oss-global-cdn.unitree.com/static/0ab3a06368464245b30f7f25161f44b8_2965x1395.png" target="_blank">
@@ -11,7 +12,7 @@ The following are based on the settings of this topology diagram.
 ### 1.1 Not Recommended Devices
 - Mi Router 4A
 - MERCURY D121
-- Any device below WiFi 6 standard (excluding WiFi 6)
+- Any device below Wi-Fi 6 standard (excluding Wi-Fi 6)
 
 ### 1.2 H3C Magic NX30 Pro
 
@@ -56,6 +57,7 @@ The following are based on the settings of this topology diagram.
 </div>
 
 And, please replace the content of `unitree_sdk2_python/unitree_sdk2py/core/channel_config.py` with
+请将该`unitree_sdk2_python/unitree_sdk2py/core/channel_config.py`文件的内容替换为：
 
 ```python
 ChannelConfigHasInterface = '''<?xml version="1.0" encoding="UTF-8" ?>
@@ -122,3 +124,64 @@ ChannelConfigAutoDetermine = '''<?xml version="1.0"?>
 </div>
 
 ## 2. Router Network Setup Guide
+
+### 2.1 Wi-Fi评估
+
+如何评估一个Wi-Fi网络的好坏？简单来说，有以下几个指标。
+1. 技术标准
+
+  > Wi-Fi 4、5、6、7等，是国际组织对Wi-Fi标准的世代命名，数字越大，代表技术越新，在速度、延迟、多设备连接能力和能效上通常也越强。
+
+  > 此处我们推荐支持 Wi-Fi 6及以上标准的设备。
+
+2. 频段
+
+  > 2.4 GHz：优点：穿墙能力强，覆盖范围广；缺点：信道拥挤（与蓝牙、微波炉等设备冲突），速度较慢，延迟高。
+
+  > 5 GHz：优点：速度快，延迟低，干扰少；缺点：穿墙能力弱。
+
+  > 6 GHz：Wi-Fi 6E引入的新频段，目前干扰少，信道宽，能提供高速度和低延迟，但设备支持和穿墙能力更弱。
+
+  > 为平衡兼容性和速度，我们推荐使用仅 5GHz 频段。
+
+3. 信道与频宽
+
+  > 信道：就像公路上的车道。
+
+  > 信道频宽：相当于车道的宽度。标准允许将多个信道绑定在一起形成更宽的信道，以实现更快的吞吐量。比如 20 MHz：单车道，稳定，抗干扰强；40/80/160 MHz：宽车道，可以同时通过更多数据（速度更快），但更容易受到干扰，且可能干扰他人。
+
+  > 权衡：离路由器近、干扰少时，使用更宽的频宽以获得最高速度；距离远或干扰大时，使用较窄的频宽（如40MHz）可能更稳定。
+
+  > 每个国家和地区所支持的信道列表是不同的，请您查阅该 [WiKi: List_of_WLAN_channels](https://en.wikipedia.org/wiki/List_of_WLAN_channels#5_GHz_(802.11a/h/n/ac/ax/be))以满足自身的配置。
+  > 我们推荐 80MHz或160MHz 以上频宽以达到系统所需的数据传输速率。
+
+4. 信号强度
+  信号强度是衡量设备接收到的无线信号强弱的直接指标，通常以分贝毫瓦（dBm）为单位，它是一个负值，越接近0表示信号越好。-50 dBm以上为佳，-65 dBm是稳定门槛，低于-75 dBm则连接堪忧。
+
+### 2.2 实际设置
+
+当我们拿到路由器之后。首先进行以下配置：
+1. 进入路由器管理页面，关闭双频合一选项，将 5GHz Wi-Fi开关单独开启。
+2. 无线模式中的信道可以设置为自动。频宽尽可能设置为包含80mhz及以上的选项。
+  如果您周围的无线网络环境复杂（例如含有大量路由器等无线设备），或者您不相信路由器的自动配置算法，可以手动选择信道与频宽。此处您可以选择一些 Android APP 扫描周围的网络环境。例如，我用过的 APP 有 `Cellular-Z`、`WiFiAnalyzer` 以及 `WiFiman` 等。
+  以下实际测试的结果图分析， WiFiman （前三张）、WiFiAnalyzer（第四张）：
+
+<div align="center">
+<a href="https://github.com/user-attachments/assets/4ba69725-39c4-48a1-9bbb-2de54c3cc1df" target="_blank">
+  <img src="https://github.com/user-attachments/assets/4ba69725-39c4-48a1-9bbb-2de54c3cc1df" alt="Unitree" width="24%">
+</a>
+<a href="https://github.com/user-attachments/assets/929dfd40-cff3-431f-bf28-dde7cc905201" target="_blank">
+  <img src="https://github.com/user-attachments/assets/929dfd40-cff3-431f-bf28-dde7cc905201" alt="Unitree" width="24%">
+</a>
+<a href="https://github.com/user-attachments/assets/e3c3d33d-bb61-4c4e-aa9d-cabb60162d41" target="_blank">
+  <img src="https://github.com/user-attachments/assets/e3c3d33d-bb61-4c4e-aa9d-cabb60162d41" alt="Unitree" width="24%">
+</a>
+<a href="https://github.com/user-attachments/assets/069c387a-e408-49c0-bd4d-5dcdee262a9a" target="_blank">
+  <img src="https://github.com/user-attachments/assets/069c387a-e408-49c0-bd4d-5dcdee262a9a" alt="Unitree" width="24%">
+</a>
+</div>
+
+
+  从左侧第一张图片可以看出当前无线处于 5GHz、160MHz频宽、-37dBm信号强度、物理速率2401Mbps。第二张图片显示的频谱扫描结果是非常优秀的，周围高信号强度的信号只有我们自身所选用的`AVP5G`Wi-Fi。而第三张图片显示的频谱扫描结果不算理想：尽管`AVP5G`信号强度不错，但是同信道频谱上有一个重合的更强黄色信号源。同样的，从另外一个 APP `WiFiAnalyzer`的第四张扫描结果图，我们也能看出，更强的黄色信号源是`H3C5G`。假设此时频谱扫描结果是第三张、第四张截图所示的情况，那么就需要手动切换至其他信道，避免与其他强信号源争抢信道。例如，可以将信道手动切换至`149-165`信道（这取决于你的地区法规）。当然，最佳的解决办法是立即拔掉`H3C5G`路由器设备的电源🤣。
+
+未完待续。
