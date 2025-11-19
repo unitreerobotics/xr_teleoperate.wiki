@@ -18,13 +18,13 @@ The following are based on the settings of this topology diagram.
 
 <div align="center">
 <a href="https://github.com/user-attachments/assets/e25cac87-dcd3-486b-aac5-d4372144311a" target="_blank">
-  <img src="https://github.com/user-attachments/assets/e25cac87-dcd3-486b-aac5-d4372144311a" alt="Unitree LOGO" width="80%">
+  <img src="https://github.com/user-attachments/assets/e25cac87-dcd3-486b-aac5-d4372144311a" alt="Unitree LOGO" width="32%">
 </a>
 <a href="https://github.com/user-attachments/assets/36e032ed-8704-406f-a411-73e3bd71154a" target="_blank">
-  <img src="https://github.com/user-attachments/assets/36e032ed-8704-406f-a411-73e3bd71154a" alt="Unitree LOGO" width="80%">
+  <img src="https://github.com/user-attachments/assets/36e032ed-8704-406f-a411-73e3bd71154a" alt="Unitree LOGO" width="32%">
 </a>
 <a href="https://github.com/user-attachments/assets/64a8272d-cc6d-4976-8d13-37809b077911" target="_blank">
-  <img src="https://github.com/user-attachments/assets/64a8272d-cc6d-4976-8d13-37809b077911" alt="Unitree LOGO" width="80%">
+  <img src="https://github.com/user-attachments/assets/64a8272d-cc6d-4976-8d13-37809b077911" alt="Unitree LOGO" width="32%">
 </a>
 </div>
 
@@ -32,10 +32,10 @@ The following are based on the settings of this topology diagram.
 
 <div align="center">
 <a href="https://github.com/user-attachments/assets/36d6d8a8-a098-4130-b9c3-df2e66c0d08f" target="_blank">
-  <img src="https://github.com/user-attachments/assets/36d6d8a8-a098-4130-b9c3-df2e66c0d08f" alt="Unitree LOGO" width="80%">
+  <img src="https://github.com/user-attachments/assets/36d6d8a8-a098-4130-b9c3-df2e66c0d08f" alt="Unitree LOGO" width="49%">
 </a>
 <a href="https://github.com/user-attachments/assets/1eb345f9-3f86-4a6a-9425-50ed71405cf4" target="_blank">
-  <img src="https://github.com/user-attachments/assets/1eb345f9-3f86-4a6a-9425-50ed71405cf4" alt="Unitree LOGO" width="80%">
+  <img src="https://github.com/user-attachments/assets/1eb345f9-3f86-4a6a-9425-50ed71405cf4" alt="Unitree LOGO" width="49%">
 </a>
 </div>
 
@@ -43,16 +43,16 @@ The following are based on the settings of this topology diagram.
 
 <div align="center">
 <a href="https://github.com/user-attachments/assets/b4fd6ee0-146c-4720-bc31-c74b57a7675d" target="_blank">
-  <img src="https://github.com/user-attachments/assets/b4fd6ee0-146c-4720-bc31-c74b57a7675d" alt="Unitree LOGO" width="80%">
+  <img src="https://github.com/user-attachments/assets/b4fd6ee0-146c-4720-bc31-c74b57a7675d" alt="Unitree LOGO" width="24%">
 </a>
 <a href="https://github.com/user-attachments/assets/afc216fb-2828-4df7-8ace-9ab77162b916" target="_blank">
-  <img src="https://github.com/user-attachments/assets/afc216fb-2828-4df7-8ace-9ab77162b916" alt="Unitree LOGO" width="80%">
+  <img src="https://github.com/user-attachments/assets/afc216fb-2828-4df7-8ace-9ab77162b916" alt="Unitree LOGO" width="24%">
 </a>
 <a href="https://github.com/user-attachments/assets/04eb6533-7d16-4137-a497-02d7b88c7ade" target="_blank">
-  <img src="https://github.com/user-attachments/assets/04eb6533-7d16-4137-a497-02d7b88c7ade" alt="Unitree LOGO" width="80%">
+  <img src="https://github.com/user-attachments/assets/04eb6533-7d16-4137-a497-02d7b88c7ade" alt="Unitree LOGO" width="24%">
 </a>
 <a href="https://github.com/user-attachments/assets/72787d85-ed86-43af-8dd0-168b265e3a3e" target="_blank">
-  <img src="https://github.com/user-attachments/assets/72787d85-ed86-43af-8dd0-168b265e3a3e" alt="Unitree LOGO" width="80%">
+  <img src="https://github.com/user-attachments/assets/72787d85-ed86-43af-8dd0-168b265e3a3e" alt="Unitree LOGO" width="24%">
 </a>
 </div>
 
@@ -114,13 +114,13 @@ ChannelConfigAutoDetermine = '''<?xml version="1.0"?>
 
 <div align="center">
 <a href="https://github.com/user-attachments/assets/b32b988f-4c67-4734-8a9b-fa43b953e47e" target="_blank">
-  <img src="https://github.com/user-attachments/assets/b32b988f-4c67-4734-8a9b-fa43b953e47e" alt="Unitree LOGO" width="80%">
+  <img src="https://github.com/user-attachments/assets/b32b988f-4c67-4734-8a9b-fa43b953e47e" alt="Unitree LOGO" width="32%">
 </a>
 <a href="https://github.com/user-attachments/assets/e32679ca-0418-40f1-b3dc-fad9ceb9e8e9" target="_blank">
-  <img src="https://github.com/user-attachments/assets/e32679ca-0418-40f1-b3dc-fad9ceb9e8e9" alt="Unitree LOGO" width="80%">
+  <img src="https://github.com/user-attachments/assets/e32679ca-0418-40f1-b3dc-fad9ceb9e8e9" alt="Unitree LOGO" width="32%">
 </a>
 <a href="https://github.com/user-attachments/assets/77109347-e067-48eb-a678-34afeec44dce" target="_blank">
-  <img src="https://github.com/user-attachments/assets/77109347-e067-48eb-a678-34afeec44dce" alt="Unitree LOGO" width="80%">
+  <img src="https://github.com/user-attachments/assets/77109347-e067-48eb-a678-34afeec44dce" alt="Unitree LOGO" width="32%">
 </a>
 </div>
 
