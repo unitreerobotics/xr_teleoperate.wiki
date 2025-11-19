@@ -57,6 +57,7 @@ The following are based on the settings of this topology diagram.
 </div>
 
 And, please replace the content of `unitree_sdk2_python/unitree_sdk2py/core/channel_config.py` with
+
 请将该`unitree_sdk2_python/unitree_sdk2py/core/channel_config.py`文件的内容替换为：
 
 ```python
