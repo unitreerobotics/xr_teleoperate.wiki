@@ -198,15 +198,14 @@ ChannelConfigAutoDetermine = '''<?xml version="1.0"?>
 
 4. 在配置好路由器后，多个设备已经接入该路由器热点。那么现在通过`iPerf3`工具来测试一下实际速率。以下是测试步骤：
 
-  > 在机器人开发电脑A与用户电脑B两端（假设均为Ubuntu系统）安装`iPerf3` 。并在设备A上开启服务
+  > 在机器人开发计算单元PC2与用户电脑User PC两端（假设均为Ubuntu系统）安装`iPerf3` 。并在设备PC2上开启服务
    ```bash
      sudo apt update && sudo apt install iperf3
      iperf3 -s
    ```
-  > 在另一台设备上开启订阅
+  > 在用户电脑User PC上开启订阅
    ```bash
-     # 替换 <设备A的IP> 为实际IP地址
-     iperf3 -c <客户端IP> \
+     iperf3 -c 192.168.123.164 \
         -t 30 \           # 测试30秒
         -P 4 \            # 4个并行TCP流
         -l 1448 \         # MTU级别包大小
