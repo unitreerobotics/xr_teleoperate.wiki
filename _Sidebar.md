@@ -1,7 +1,7 @@
 # 🧭 Navigation
 
 - 🏠 [Home](Home)
-- 📦 Install
+- 📦 Install Guide 安装指南
   - [Ubuntu (x86)](%5BInstall%20Log%5D%20Ubuntu%20(x86))
   - [Ubuntu (arm)](%5BInstall%20Log%5D%20Ubuntu%20(arm))
   - [macOS (arm)](%5BInstall%20Log%5D%20macOS%20(arm))
@@ -12,5 +12,5 @@
   - [Camera & Image 相机与图像](Camera_and_Image)
   - [CycloneDDS & UnitreeSDK (English)](CycloneDDS-and-UnitreeSDK-(en))
   - [CycloneDDS & UnitreeSDK (中文)](CycloneDDS-and-UnitreeSDK-(zh‐cn))
-  - [--record Mode](Record)
-  - [--motion Mode](Motion)
+  - [--record Mode 采集模式](Record)
+  - [--motion Mode 运控模式](Motion)
