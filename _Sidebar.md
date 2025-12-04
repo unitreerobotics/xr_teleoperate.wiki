@@ -5,7 +5,7 @@
   - [Ubuntu (x86)](%5BInstall%20Log%5D%20Ubuntu%20(x86))
   - [Ubuntu (arm)](%5BInstall%20Log%5D%20Ubuntu%20(arm))
   - [macOS (arm)](%5BInstall%20Log%5D%20macOS%20(arm))
-- 📖 Tutorial
+- 📖 Tutorial 教程
   - [XR Device XR设备](XR_Device)
   - [Router Device 路由器设备](Router_Device)
   - [Network 网络配置](Network)
