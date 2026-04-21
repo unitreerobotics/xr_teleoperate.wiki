@@ -14,4 +14,4 @@
   - [CycloneDDS & UnitreeSDK (中文)](CycloneDDS-and-UnitreeSDK-(zh‐cn))
   - [--record Mode 采集模式](Record)
   - [--motion Mode 运控模式](Motion)
-  - [--Certificate Authority 证书相关问题](CA)
+  - [--Certificate Authority 证书相关](CA)
