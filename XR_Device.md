@@ -5,8 +5,12 @@
 - system version: `5.14.4.u`
 - browser version: `4.0.34`
 ### 1.3 PICO 4 Ultra Enterprise
-- system version: `5.14.4.u`
-- browser version: [`4.0.28(beta)`](https://github.com/unitreerobotics/xr_teleoperate/issues/53) or `4.0.34`
+- device1
+  - system version: `5.14.4.u`
+  - browser version: [`4.0.28(beta)`](https://github.com/unitreerobotics/xr_teleoperate/issues/53) or `4.0.34`
+- device2
+  - system version: `5.15.5.u`
+  - browser version: `4.0.38`
 ### 1.4 [Quest 3](https://github.com/unitreerobotics/xr_teleoperate/issues/32)
 - System version: `62.0.0.273.343.570372087`
 - OS version: `SQ3A.220605.009.A1)`
