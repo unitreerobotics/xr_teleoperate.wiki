@@ -110,6 +110,10 @@ ChannelConfigAutoDetermine = '''<?xml version="1.0"?>
 </CycloneDDS>'''
 ```
 
+注意，如果出现问题，那么请将 IGMP 侦听选项打开再进行尝试。
+Note: If you encounter any issues, please enable IGMP snooping and try again.
+
+
 ### 1.5 TP-LINK XVR30001
 
 <div align="center">
